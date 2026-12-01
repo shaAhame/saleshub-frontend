@@ -118,6 +118,18 @@ export default function SalesEntry() {
 
   const ExtraInfo = ({ s }) => (
     <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginTop: 12, paddingTop: 10, borderTop: '1px solid #E0E7FF' }}>
+      {s.recorded_at && (
+        <div>
+          <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>Recorded At</div>
+          <div style={{ fontSize: 13, fontWeight: 600 }}>🕒 {s.recorded_at}</div>
+        </div>
+      )}
+      {s.edited_at && (
+        <div>
+          <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>Last Edited</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: '#B45309' }}>✏️ {s.edited_at}</div>
+        </div>
+      )}
       {s.inv_no && (
         <div>
           <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>INV No.</div>
@@ -220,6 +232,7 @@ export default function SalesEntry() {
               <thead>
                 <tr>
                   <th>No</th>
+                  <th>Time</th>
                   <th>Customer</th>
                   <th>Contact</th>
                   <th>Items</th>
@@ -235,6 +248,7 @@ export default function SalesEntry() {
                   <React.Fragment key={s.id}>
                     <tr>
                       <td style={{ color: 'var(--text-muted)' }}>{i + 1}</td>
+                      <td style={{ whiteSpace: 'nowrap', fontSize: 12, color: 'var(--text-muted)' }}>{s.sale_time || ''}</td>
                       <td style={{ fontWeight: 500 }}>{s.customer_name}</td>
                       <td>{s.contact}</td>
                       <td>
@@ -272,7 +286,7 @@ export default function SalesEntry() {
 
                     {expandedRow === s.id && (
                       <tr>
-                        <td colSpan={9} style={{ background: '#F8F7FF', padding: '10px 16px' }}>
+                        <td colSpan={10} style={{ background: '#F8F7FF', padding: '10px 16px' }}>
                           {s.items && s.items.length > 0 ? (
                             <table style={{ width: '100%', minWidth: 'unset' }}>
                               <thead>
