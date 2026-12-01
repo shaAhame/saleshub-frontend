@@ -253,14 +253,14 @@ export default function SalesEntry() {
                       <td>{s.contact}</td>
                       <td>
                         <button onClick={() => setExpandedRow(expandedRow === s.id ? null : s.id)}
-                          style={{ background: 'var(--primary-light)', border: 'none', color: 'var(--primary)', padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
+                          style={{ background: 'var(--primary-light)', border: 'none', color: 'var(--primary)', padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
                           {s.items?.length || 0} item{s.items?.length !== 1 ? 's' : ''} {expandedRow === s.id ? '▲' : '▼'}
                         </button>
                       </td>
-                      <td style={{ fontWeight: 600, color: 'var(--accent)' }}>
+                      <td style={{ fontWeight: 600, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
                         Rs. {s.items ? s.items.reduce((sum, item) => sum + (parseFloat(item.invoice_value || 0) * parseInt(item.qty || 1)), 0).toLocaleString() : 0}
                       </td>
-                      <td>{s.payment_method}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}>{s.payment_method}</td>
                       <td>{s.sales_person}</td>
                       <td>
                         <span style={{

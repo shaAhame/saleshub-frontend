@@ -398,10 +398,10 @@ export default function Dashboard() {
                           {s.items?.length || 0} item{s.items?.length !== 1 ? 's' : ''} {expandedRow === s.id ? '▲' : '▼'}
                         </button>
                       </td>
-                      <td style={{ fontWeight: 600, color: 'var(--accent)' }}>
+                      <td style={{ fontWeight: 600, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
                         {s.invoice_value ? `Rs. ${Number(s.invoice_value).toLocaleString()}` : ''}
                       </td>
-                      <td><span style={{ fontSize: 11, background: '#F3F4F6', padding: '2px 7px', borderRadius: 12 }}>{s.payment_method}</span></td>
+                      <td><span style={{ fontSize: 11, background: '#F3F4F6', padding: '2px 7px', borderRadius: 12, whiteSpace: 'nowrap' }}>{s.payment_method}</span></td>
                       <td>{s.sales_person}</td>
                       <td>
                         <span style={{
