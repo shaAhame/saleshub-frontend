@@ -8,6 +8,18 @@ const BRANCH_BADGE = { Prime: 'badge-prime', Liberty: 'badge-liberty', Marino: '
 
 const ExtraInfo = ({ s }) => (
   <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginTop: 12, paddingTop: 10, borderTop: '1px solid #E0E7FF' }}>
+    {s.recorded_at && (
+      <div>
+        <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>Recorded At</div>
+        <div style={{ fontSize: 13, fontWeight: 600 }}>🕒 {s.recorded_at}</div>
+      </div>
+    )}
+    {s.edited_at && (
+      <div>
+        <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>Last Edited</div>
+        <div style={{ fontSize: 13, fontWeight: 600, color: '#B45309' }}>✏️ {s.edited_at}</div>
+      </div>
+    )}
     {s.inv_no && (
       <div>
         <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>INV No.</div>
@@ -237,6 +249,7 @@ export default function Dashboard() {
                         <span className={`badge ${BRANCH_BADGE[r.branch]}`} style={{ marginRight: 8 }}>{r.branch}</span>
                         <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                           {r.sale_date ? format(new Date(r.sale_date), 'dd MMM yyyy') : ''}
+                          {r.sale_time ? ` · 🕒 ${r.sale_time}` : ''}
                         </span>
                       </div>
                       <span style={{
@@ -358,6 +371,7 @@ export default function Dashboard() {
                   <th>No</th>
                   <th>Branch</th>
                   <th>Date</th>
+                  <th>Time</th>
                   <th>Customer</th>
                   <th>Contact</th>
                   <th>Items</th>
@@ -375,6 +389,7 @@ export default function Dashboard() {
                       <td style={{ color: 'var(--text-muted)' }}>{i + 1}</td>
                       <td><span className={`badge ${BRANCH_BADGE[s.branch]}`}>{s.branch}</span></td>
                       <td style={{ whiteSpace: 'nowrap' }}>{s.sale_date ? format(new Date(s.sale_date), 'dd/MM/yyyy') : ''}</td>
+                      <td style={{ whiteSpace: 'nowrap', fontSize: 12, color: 'var(--text-muted)' }}>{s.sale_time || ''}</td>
                       <td style={{ fontWeight: 500 }}>{s.customer_name}</td>
                       <td>{s.contact}</td>
                       <td>
@@ -401,7 +416,7 @@ export default function Dashboard() {
                     {/* Expanded Row */}
                     {expandedRow === s.id && (
                       <tr>
-                        <td colSpan={11} style={{ background: '#F8F7FF', padding: '10px 16px' }}>
+                        <td colSpan={12} style={{ background: '#F8F7FF', padding: '10px 16px' }}>
                           {s.items && s.items.length > 0 ? (
                             <table style={{ width: '100%', minWidth: 'unset' }}>
                               <thead>
