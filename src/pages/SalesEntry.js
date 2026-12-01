@@ -124,7 +124,13 @@ export default function SalesEntry() {
           <div style={{ fontSize: 13, fontWeight: 600 }}>🕒 {s.recorded_at}</div>
         </div>
       )}
-      {s.edited_at && (
+      {s.out_at_text && (
+        <div>
+          <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>Out At</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: '#065F46' }}>✅ {s.out_at_text}</div>
+        </div>
+      )}
+      {s.edited_at && s.edited_at !== s.out_at_text && (
         <div>
           <div style={{ fontSize: 10, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>Last Edited</div>
           <div style={{ fontSize: 13, fontWeight: 600, color: '#B45309' }}>✏️ {s.edited_at}</div>
@@ -232,7 +238,7 @@ export default function SalesEntry() {
               <thead>
                 <tr>
                   <th>No</th>
-                  <th>Time</th>
+                  <th>Recorded</th>
                   <th>Customer</th>
                   <th>Contact</th>
                   <th>Items</th>
@@ -240,6 +246,7 @@ export default function SalesEntry() {
                   <th>Payment</th>
                   <th>Salesperson</th>
                   <th>Out</th>
+                  <th>Out Time</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -269,6 +276,7 @@ export default function SalesEntry() {
                           padding: '2px 8px', borderRadius: 20, fontSize: 11, fontWeight: 700
                         }}>{s.out_status || 'NO'}</span>
                       </td>
+                      <td style={{ whiteSpace: 'nowrap', fontSize: 12, color: s.out_time ? '#065F46' : 'var(--text-muted)' }}>{s.out_time || '-'}</td>
                       <td>
                         <div className="flex gap-2">
                           {user?.role === 'admin' && (
@@ -286,7 +294,7 @@ export default function SalesEntry() {
 
                     {expandedRow === s.id && (
                       <tr>
-                        <td colSpan={10} style={{ background: '#F8F7FF', padding: '10px 16px' }}>
+                        <td colSpan={11} style={{ background: '#F8F7FF', padding: '10px 16px' }}>
                           {s.items && s.items.length > 0 ? (
                             <table style={{ width: '100%', minWidth: 'unset' }}>
                               <thead>
